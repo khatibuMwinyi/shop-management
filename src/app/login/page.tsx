@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Image from "next/image";
 import { login, type LoginState } from "./actions";
 import { Lock, Mail } from "lucide-react";
 
@@ -13,14 +14,18 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-surface-base p-6">
       <div className="neu-raised w-full max-w-md rounded-2xl p-6 sm:p-8">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="neu-raised mb-4 flex h-16 w-16 items-center justify-center rounded-2xl text-2xl font-extrabold text-primary">
-            R
-          </div>
+          <Image
+            src="/logo.png"
+            alt="StockPilot logo"
+            width={64}
+            height={64}
+            className="neu-raised mb-4 h-16 w-16 rounded-2xl object-cover"
+          />
           <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-on-surface">
             Welcome back
           </h1>
           <p className="mt-1 text-sm text-on-surface-variant">
-            Sign in to your RetailOS workspace
+            Sign in to your StockPilot workspace
           </p>
         </div>
 

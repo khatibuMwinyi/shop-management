@@ -22,7 +22,7 @@ export default async function SettingsPage() {
             <span className="label-caps text-on-surface-variant">Shop Name</span>
             <input
               name="shopName"
-              defaultValue={cfg?.shopName ?? "RetailOS"}
+              defaultValue={cfg?.shopName ?? "StockPilot"}
               className="neu-inset h-12 rounded-lg px-4 text-sm outline-none"
             />
           </label>

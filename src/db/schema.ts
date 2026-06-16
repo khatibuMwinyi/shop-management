@@ -163,7 +163,7 @@ export const auditLogs = pgTable("audit_logs", {
 
 export const settings = pgTable("settings", {
   id: integer("id").primaryKey().default(1),
-  shopName: varchar("shop_name", { length: 160 }).notNull().default("RetailOS"),
+  shopName: varchar("shop_name", { length: 160 }).notNull().default("StockPilot"),
   currency: varchar("currency", { length: 8 }).notNull().default("TZS"),
   taxRate: numeric("tax_rate", { precision: 5, scale: 2 }).notNull().default("0"),
 });

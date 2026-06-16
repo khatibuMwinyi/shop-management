@@ -61,7 +61,7 @@ export function CartPanel({
             <p className="text-xs opacity-60">Tap a product to add it</p>
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             {lines.map((l) => (
               <CartItem key={l.product.id} line={l} onSetQty={onSetQty} onRemove={onRemove} />
             ))}

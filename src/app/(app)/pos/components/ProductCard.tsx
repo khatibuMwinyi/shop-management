@@ -35,18 +35,18 @@ export function ProductCard({ product, qtyInCart, onAdd }: Props) {
         {product.name}
       </span>
 
-      <div className="mt-auto flex w-full items-baseline justify-between pt-1">
-        <span className="font-mono text-[17px] font-bold text-primary">{money(product.price)}</span>
+      <div className="mt-auto flex w-full flex-wrap items-baseline justify-between gap-x-2 gap-y-1 pt-1">
+        <span className="shrink-0 font-mono text-[15px] font-bold text-primary sm:text-[17px]">{money(product.price)}</span>
         {outOfStock ? (
-          <span className="rounded-full bg-danger-container px-2 py-0.5 text-[11px] font-medium text-danger">
+          <span className="max-w-[55%] min-w-0 truncate rounded-full bg-danger-container px-2 py-0.5 text-[11px] font-medium text-danger">
             Out
           </span>
         ) : lowStock ? (
-          <span className="rounded-full bg-warning-container px-2 py-0.5 text-[11px] font-medium text-warning">
+          <span className="max-w-[55%] min-w-0 truncate rounded-full bg-warning-container px-2 py-0.5 text-[11px] font-medium text-warning">
             {product.stockQty} left
           </span>
         ) : (
-          <span className="text-[11px] text-on-surface-variant">{product.stockQty} in stock</span>
+          <span className="max-w-[55%] min-w-0 truncate text-[11px] text-on-surface-variant">{product.stockQty} in stock</span>
         )}
       </div>
     </button>

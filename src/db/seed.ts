@@ -57,7 +57,7 @@ async function main() {
 
   await db
     .insert(settings)
-    .values({ id: 1, shopName: "RetailOS Demo Store", currency: "TZS", taxRate: "8.00" })
+    .values({ id: 1, shopName: "StockPilot Demo Store", currency: "TZS", taxRate: "8.00" })
     .onConflictDoNothing();
 
   console.log("Done. Logins: owner@retailos.app / owner123  |  keeper@retailos.app / keeper123");

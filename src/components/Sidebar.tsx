@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavIcon } from "./Icon";
@@ -39,12 +40,16 @@ export function Sidebar({ items }: { items: NavItem[] }) {
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:gap-2 lg:rounded-none lg:p-4 lg:overflow-y-auto lg:no-scrollbar neu-raised-dark">
         <div className="mb-4 flex items-center gap-3 px-2 py-3">
-          <div className="neu-raised-dark flex h-11 w-11 items-center justify-center rounded-xl text-primary-container">
-            <span className="text-lg font-extrabold">R</span>
-          </div>
+          <Image
+            src="/logo.png"
+            alt="StockPilot logo"
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-xl object-cover"
+          />
           <div className="leading-tight">
             <p className="text-lg font-extrabold tracking-tight text-sidebar-on">
-              RetailOS
+              StockPilot
             </p>
             <p className="label-caps text-sidebar-on-variant">Operations</p>
           </div>
@@ -66,12 +71,16 @@ export function Sidebar({ items }: { items: NavItem[] }) {
         }`}
       >
         <div className="mb-4 flex items-center gap-3 px-2 py-3">
-          <div className="neu-raised-dark flex h-11 w-11 items-center justify-center rounded-xl text-primary-container">
-            <span className="text-lg font-extrabold">R</span>
-          </div>
+          <Image
+            src="/logo.png"
+            alt="StockPilot logo"
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-xl object-cover"
+          />
           <div className="leading-tight">
             <p className="text-lg font-extrabold tracking-tight text-sidebar-on">
-              RetailOS
+              StockPilot
             </p>
             <p className="label-caps text-sidebar-on-variant">Operations</p>
           </div>

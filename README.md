@@ -1,4 +1,4 @@
-# RetailOS — Shop Management System
+# StockPilot — Shop Management System
 
 Retail operating platform: POS, inventory, purchasing, expenses, reporting, RBAC.
 UI generated from the **Stitch "Retail Operating Platform"** project (Neomorphic / Tactile design).

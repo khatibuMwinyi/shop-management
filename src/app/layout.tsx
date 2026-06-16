@@ -15,7 +15,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RetailOS — Shop Management",
+  title: "StockPilot | Shop Management",
   description: "Retail operating platform: POS, inventory, purchasing, expenses, reporting.",
 };
 

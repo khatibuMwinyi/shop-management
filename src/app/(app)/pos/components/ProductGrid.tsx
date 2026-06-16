@@ -26,7 +26,7 @@ export function ProductGrid({ products, cartMap, activeCategory, onAdd }: Props)
   }
 
   return (
-    <div className="grid flex-1 grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 content-start no-scrollbar">
+    <div className="grid flex-1 grid-cols-2 gap-3 overflow-y-auto pt-3 pr-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 content-start no-scrollbar">
       {filtered.map((p) => (
         <ProductCard key={p.id} product={p} qtyInCart={cartMap.get(p.id) ?? 0} onAdd={onAdd} />
       ))}
