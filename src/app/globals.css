@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   RetailOS — Tactile Operations (Neomorphic design system)
+   ============================================================ */
+@theme {
+  /* Surfaces */
+  --color-surface-base: #e0e5ec;
+  --color-surface: #fbf8ff;
+  --color-surface-dim: #dad9e5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f2fe;
+  --color-surface-container: #eeedf9;
+  --color-surface-container-high: #e8e7f3;
+  --color-surface-container-highest: #e2e1ed;
+  --color-surface-variant: #e2e1ed;
+
+  /* Text / on-surface */
+  --color-on-surface: #1a1b23;
+  --color-on-surface-variant: #444655;
+  --color-inverse-surface: #2f3039;
+  --color-inverse-on-surface: #f1effb;
+  --color-outline: #747686;
+  --color-outline-variant: #c4c5d7;
+
+  /* Brand */
+  --color-primary: #0984e3;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5fafed;
+  --color-on-primary-container: #06324f;
+  --color-inverse-primary: #b8c3ff;
+  --color-secondary: #585f6c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dce2f3;
+  --color-tertiary: #974300;
+  --color-on-tertiary: #ffffff;
+
+  /* Semantic */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-success: #1f9d55;
+  --color-success-container: #d7f5e3;
+  --color-on-success-container: #0f5132;
+  --color-danger: #d9374c;
+  --color-chart-1: #7c3aed;
+  --color-chart-2: #3b82f6;
+
+  /* Neumorphic shadow stops (light base) */
+  --color-shadow-light: #ffffff;
+  --color-shadow-dark: #a3b1c6;
+
+  /* Sidebar — navy neumorphic base, own shadow pair so its
+     raised/pressed shapes emboss correctly against a dark surface */
+  --color-sidebar-base: #1b2a4a;
+  --color-sidebar-shadow-light: #27396b;
+  --color-sidebar-shadow-dark: #0e172e;
+  --color-sidebar-on: #f1f5fb;
+  --color-sidebar-on-variant: #8b9bc4;
+
+  /* Fonts (wired in layout.tsx) */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--color-surface-base);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---- Neumorphic primitives ---------------------------------- */
+@layer components {
+  /* Extruded / raised */
+  .neu-raised {
+    background: var(--color-surface-base);
+    box-shadow: -6px -6px 12px var(--color-shadow-light),
+      6px 6px 12px var(--color-shadow-dark);
+  }
+  .neu-raised-sm {
+    background: var(--color-surface-base);
+    box-shadow: -3px -3px 6px var(--color-shadow-light),
+      3px 3px 6px var(--color-shadow-dark);
+  }
+  /* Inset / sunken — inputs, search, pressed, POS cart list */
+  .neu-inset {
+    background: var(--color-surface-base);
+    box-shadow: inset -2px -2px 5px var(--color-shadow-light),
+      inset 2px 2px 5px var(--color-shadow-dark);
+  }
+  .neu-inset-deep {
+    background: var(--color-surface-base);
+    box-shadow: inset -4px -4px 8px var(--color-shadow-light),
+      inset 4px 4px 8px var(--color-shadow-dark);
+  }
+  /* Interactive raised → pressed */
+  .neu-btn {
+    background: var(--color-surface-base);
+    box-shadow: -6px -6px 12px var(--color-shadow-light),
+      6px 6px 12px var(--color-shadow-dark);
+    transition: box-shadow 0.15s ease, transform 0.05s ease;
+  }
+  .neu-btn:hover {
+    box-shadow: -4px -4px 9px var(--color-shadow-light),
+      4px 4px 9px var(--color-shadow-dark);
+  }
+  .neu-btn:active {
+    box-shadow: inset -2px -2px 5px var(--color-shadow-light),
+      inset 2px 2px 5px var(--color-shadow-dark);
+  }
+  /* Primary CTA */
+  .neu-btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: -6px -6px 12px var(--color-shadow-light),
+      6px 6px 12px var(--color-shadow-dark);
+    transition: box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .neu-btn-primary:hover {
+    filter: brightness(1.05);
+  }
+  .neu-btn-primary:active {
+    box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Dark-base variants — for surfaces sitting on --color-sidebar-base.
+     Shadow stops must come from the sidebar pair, not the light-base
+     pair, or the embossing reads as a mismatched gray smear. */
+  .neu-raised-dark {
+    background: var(--color-sidebar-base);
+    box-shadow: -5px -5px 10px var(--color-sidebar-shadow-light),
+      5px 5px 10px var(--color-sidebar-shadow-dark);
+  }
+  .neu-inset-dark {
+    background: var(--color-sidebar-base);
+    box-shadow: inset -3px -3px 6px var(--color-sidebar-shadow-light),
+      inset 3px 3px 6px var(--color-sidebar-shadow-dark);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .label-caps {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .data-mono {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }
