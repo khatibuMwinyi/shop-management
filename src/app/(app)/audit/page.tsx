@@ -3,12 +3,18 @@ import { db } from "@/db";
 import { auditLogs, users } from "@/db/schema";
 import { requireOwner } from "@/lib/auth";
 import { DataTable, type Column } from "@/components/DataTable";
+import { PaginationBar } from "@/components/PaginationBar";
 import { NeuCard, PageHeader, CardHeader } from "@/components/ui";
 import { dateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default async function AuditPage() {
+const PER_PAGE = 5;
+
+export default async function AuditPage(props: { searchParams?: Promise<{ page?: string }> }) {
+  const searchParams = await props.searchParams;
+  const currentPage = Math.max(1, Number(searchParams?.page) || 1);
+
   await requireOwner();
 
   const rows = await db
@@ -25,6 +31,9 @@ export default async function AuditPage() {
     .leftJoin(users, eq(auditLogs.userId, users.id))
     .orderBy(desc(auditLogs.createdAt))
     .limit(100);
+
+  const totalPages = Math.ceil(rows.length / PER_PAGE);
+  const page = rows.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   return (
     <>
@@ -57,11 +66,12 @@ export default async function AuditPage() {
               ),
             },
           ]}
-          data={rows}
+          data={page}
           cardTitle="action"
           emptyMessage="No audit events recorded yet."
           keyExtractor={(r) => String(r.id)}
         />
+        <PaginationBar currentPage={currentPage} totalPages={totalPages} basePath="/audit" />
       </NeuCard>
     </>
   );

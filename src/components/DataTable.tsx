@@ -41,7 +41,7 @@ export function DataTable<T extends Record<string, unknown>>({
             {columns.map((col) => (
               <th
                 key={col.key}
-                className={`pb-3 ${col.hideOn === "md" ? "hidden md:table-cell" : ""} ${col.thClassName ?? ""}`}
+                className={`py-3 px-3 align-middle ${col.hideOn === "md" ? "hidden md:table-cell" : ""} ${col.thClassName ?? ""}`}
               >
                 {col.label}
               </th>
@@ -57,7 +57,7 @@ export function DataTable<T extends Record<string, unknown>>({
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`py-3 ${col.hideOn === "md" ? "hidden md:table-cell" : ""} ${col.className ?? ""}`}
+                  className={`py-3 px-3 align-middle ${col.hideOn === "md" ? "hidden md:table-cell" : ""} ${col.className ?? ""}`}
                 >
                   {col.render(row)}
                 </td>
@@ -90,7 +90,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   <span className="label-caps shrink-0 text-on-surface-variant">
                     {col.label}
                   </span>
-                  <span className="text-right font-medium text-on-surface">
+                  <span className="font-medium text-on-surface">
                     {col.render(row)}
                   </span>
                 </div>

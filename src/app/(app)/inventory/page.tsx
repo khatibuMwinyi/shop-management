@@ -3,9 +3,12 @@ import { db } from "@/db";
 import { inventoryTransactions, products } from "@/db/schema";
 import { NeuCard, PageHeader, StatCard, Badge, CardHeader } from "@/components/ui";
 import { DataTable, type Column } from "@/components/DataTable";
+import { PaginationBar } from "@/components/PaginationBar";
 import { dateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
+
+const PER_PAGE = 5;
 
 const TYPE_TONE = {
   purchase: "success",
@@ -13,7 +16,10 @@ const TYPE_TONE = {
   adjustment: "warning",
 } as const;
 
-export default async function InventoryPage() {
+export default async function InventoryPage(props: { searchParams?: Promise<{ page?: string }> }) {
+  const searchParams = await props.searchParams;
+  const currentPage = Math.max(1, Number(searchParams?.page) || 1);
+
   const txns = await db
     .select({
       id: inventoryTransactions.id,
@@ -39,11 +45,14 @@ export default async function InventoryPage() {
     await db.select({ s: products.stockQty }).from(products)
   ).reduce((s, r) => s + r.s, 0);
 
+  const totalPages = Math.ceil(txns.length / PER_PAGE);
+  const page = txns.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
   return (
     <>
       <PageHeader title="Inventory" subtitle="Stock levels and movement history" />
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
         <StatCard label="Total Units On Hand" value={String(totalUnits)} />
         <StatCard
           label="Low / Out of Stock"
@@ -75,11 +84,12 @@ export default async function InventoryPage() {
               ),
             },
           ]}
-          data={txns}
+          data={page}
           cardTitle="product"
           emptyMessage="No inventory movements yet."
           keyExtractor={(t) => String(t.id)}
         />
+        <PaginationBar currentPage={currentPage} totalPages={totalPages} basePath="/inventory" />
       </NeuCard>
     </>
   );

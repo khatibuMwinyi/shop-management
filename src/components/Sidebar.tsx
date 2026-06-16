@@ -37,7 +37,7 @@ export function Sidebar({ items }: { items: NavItem[] }) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:gap-2 lg:rounded-none lg:p-4 neu-raised-dark">
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:gap-2 lg:rounded-none lg:p-4 lg:overflow-y-auto lg:no-scrollbar neu-raised-dark">
         <div className="mb-4 flex items-center gap-3 px-2 py-3">
           <div className="neu-raised-dark flex h-11 w-11 items-center justify-center rounded-xl text-primary-container">
             <span className="text-lg font-extrabold">R</span>

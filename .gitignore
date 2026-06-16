@@ -16,9 +16,12 @@
 # next.js
 /.next/
 /out/
+AGENTS.md
+CLAUDE.md
 
 # production
 /build
+stitch-screens/
 
 # misc
 .DS_Store
@@ -32,9 +35,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.claude/
+.opencode/
+docs/
+scripts/
 
 # vercel
 .vercel
+
+# superpowers brainstorm sessions
+.superpowers/
 
 # typescript
 *.tsbuildinfo

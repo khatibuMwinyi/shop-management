@@ -15,7 +15,7 @@ export function Topbar({ user }: { user: SessionPayload }) {
     .toUpperCase();
 
   return (
-    <header className="flex items-center gap-4 border-b border-outline-variant/40 bg-surface-container-low px-4 py-4 md:px-8 md:py-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+    <header className="flex items-center gap-4 border-b border-outline-variant/40 bg-surface-container-low px-4 py-3 md:px-8 md:py-4">
       <button
         className="lg:hidden flex h-11 w-11 items-center justify-center rounded-xl neu-btn text-on-surface-variant"
         onClick={toggle}

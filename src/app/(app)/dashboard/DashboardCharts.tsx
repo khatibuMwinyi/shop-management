@@ -51,7 +51,7 @@ export function DashboardCharts({
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 font-sans lg:grid-cols-3">
       <NeuCard className="lg:col-span-2">
-        <CardHeader eyebrow="Trend" title={`Revenue (Last ${revenueTrend.length} Days)`} />
+        <CardHeader eyebrow="Trend" title="Revenue (This Month)" />
         <ResponsiveContainer width="100%" height={260}>
           <AreaChart data={revenueTrend} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
             <defs>
@@ -63,7 +63,7 @@ export function DashboardCharts({
             <CartesianGrid stroke={GRID_COLOR} strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="date"
-              tickFormatter={(d: string) => d.slice(5)}
+              tickFormatter={(d: string) => d.slice(8)}
               tick={{ fill: AXIS_COLOR, fontSize: 12 }}
               axisLine={false}
               tickLine={false}

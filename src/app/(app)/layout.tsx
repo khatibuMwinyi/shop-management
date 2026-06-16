@@ -14,11 +14,11 @@ export default async function AppLayout({
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen bg-surface-base">
+      <div className="flex h-dvh bg-surface-base overflow-hidden">
         <Sidebar items={items} />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar user={user} />
-          <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:pb-10">
+          <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:pb-10 no-scrollbar">
             {children}
           </main>
         </div>

@@ -71,7 +71,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-xs text-on-surface-variant">
-          Demo · owner@retailos.app / owner123 · keeper@retailos.app / keeper123
+          Demo · pius@gmail.com / 12345678 · jamal@gmail.com / 12345678
         </p>
       </div>
     </div>

@@ -39,14 +39,9 @@ export function NewProductButton({
 
       <Modal open={open} onClose={() => setOpen(false)} title="New Product">
         <form action={submit} className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="SKU">
-              <input name="sku" required className={inputCls} placeholder="BEV-003" />
-            </Field>
-            <Field label="Barcode (optional)">
-              <input name="barcode" className={inputCls} placeholder="890…" />
-            </Field>
-          </div>
+          <Field label="Barcode (optional)">
+            <input name="barcode" className={inputCls} placeholder="890…" />
+          </Field>
 
           <Field label="Name">
             <input name="name" required className={inputCls} placeholder="Product name" />

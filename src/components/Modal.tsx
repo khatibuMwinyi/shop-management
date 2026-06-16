@@ -33,7 +33,7 @@ export function Modal({
         className="absolute inset-0 bg-on-surface/30 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="neu-raised relative z-10 mx-4 w-full max-h-[85vh] overflow-y-auto rounded-2xl bg-surface-base p-6 sm:mx-auto sm:max-w-lg">
+      <div className="neu-raised relative z-10 mx-4 w-full max-h-[85vh] overflow-y-auto rounded-2xl bg-surface-base p-6 sm:mx-auto sm:max-w-lg no-scrollbar">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-xl font-semibold text-on-surface">{title}</h2>
           <button

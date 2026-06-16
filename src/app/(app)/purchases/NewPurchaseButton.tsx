@@ -125,47 +125,51 @@ export function NewPurchaseButton({
                 No items yet.
               </p>
             ) : (
-              <div className="flex max-h-56 flex-col gap-2 overflow-y-auto">
+              <div className="flex max-h-56 flex-col gap-2 overflow-y-auto no-scrollbar">
                 {lines.map((l, i) => (
-                  <div key={i} className="neu-raised-sm flex items-center gap-2 rounded-lg p-2">
-                    <select
-                      className={`${selectCls} h-9 flex-1`}
-                      value={l.productId}
-                      onChange={(e) => {
-                        const p = products.find((x) => x.id === e.target.value)!;
-                        update(i, { productId: p.id, unitCost: p.cost });
-                      }}
-                    >
-                      {products.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="number"
-                      min="1"
-                      value={l.qty}
-                      onChange={(e) => update(i, { qty: Math.max(1, Number(e.target.value) || 1) })}
-                      className={`${inputCls} h-9 w-16 text-right`}
-                      title="Qty"
-                    />
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={l.unitCost}
-                      onChange={(e) => update(i, { unitCost: Math.max(0, Number(e.target.value) || 0) })}
-                      className={`${inputCls} h-9 w-24 text-right`}
-                      title="Unit cost"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setLines((ls) => ls.filter((_, idx) => idx !== i))}
-                      className="flex h-9 w-9 items-center justify-center rounded-md text-danger"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                  <div key={i} className="neu-raised-sm relative rounded-lg p-2">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
+                      <select
+                        className={`${selectCls} h-9 w-full sm:flex-1`}
+                        value={l.productId}
+                        onChange={(e) => {
+                          const p = products.find((x) => x.id === e.target.value)!;
+                          update(i, { productId: p.id, unitCost: p.cost });
+                        }}
+                      >
+                        {products.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="flex gap-2">
+                        <input
+                          type="number"
+                          min="1"
+                          value={l.qty}
+                          onChange={(e) => update(i, { qty: Math.max(1, Number(e.target.value) || 1) })}
+                          className={`${inputCls} h-9 flex-1 text-right sm:w-16`}
+                          title="Qty"
+                        />
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={l.unitCost}
+                          onChange={(e) => update(i, { unitCost: Math.max(0, Number(e.target.value) || 0) })}
+                          className={`${inputCls} h-9 flex-1 text-right sm:w-24`}
+                          title="Unit cost"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setLines((ls) => ls.filter((_, idx) => idx !== i))}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-danger"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -2,6 +2,7 @@ import { sql, desc, lte, gte, and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { sales, products, expenses } from "@/db/schema";
 import { NeuCard, PageHeader, StatCard, Badge, CardHeader } from "@/components/ui";
+import { PaginationBar } from "@/components/PaginationBar";
 import { money, dateTime } from "@/lib/format";
 import { DataTable, type Column } from "@/components/DataTable";
 import {
@@ -16,7 +17,12 @@ export const dynamic = "force-dynamic";
 
 const PAYMENT_METHODS = ["cash", "card", "mobile", "other"] as const;
 
-export default async function DashboardPage() {
+const PER_PAGE = 5;
+
+export default async function DashboardPage(props: { searchParams?: Promise<{ page?: string }> }) {
+  const searchParams = await props.searchParams;
+  const currentPage = Math.max(1, Number(searchParams?.page) || 1);
+
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
 
@@ -46,11 +52,11 @@ export default async function DashboardPage() {
       )
     );
 
-  const recent = await db
+  const allRecent = await db
     .select()
     .from(sales)
     .orderBy(desc(sales.createdAt))
-    .limit(6);
+    .limit(50);
 
   const lowStock = await db
     .select()
@@ -71,6 +77,9 @@ export default async function DashboardPage() {
     (m) => paymentMap.get(m) ?? { method: m, total: 0, count: 0 }
   );
 
+  const totalPages = Math.ceil(allRecent.length / PER_PAGE);
+  const recent = allRecent.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
   return (
     <>
       <PageHeader
@@ -78,7 +87,7 @@ export default async function DashboardPage() {
         subtitle="Live snapshot of store performance"
       />
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Today's Revenue" value={money(todaySales.total)} delta="Live" positive />
         <StatCard label="Today's Sales" value={String(todaySales.count)} />
         <StatCard label="Active Products" value={String(productStats?.count ?? 0)} />
@@ -121,6 +130,7 @@ export default async function DashboardPage() {
             emptyMessage="No sales yet. Open the POS to record your first transaction."
             keyExtractor={(s) => String(s.id)}
           />
+          <PaginationBar currentPage={currentPage} totalPages={totalPages} basePath="/dashboard" />
         </NeuCard>
 
         <NeuCard>
