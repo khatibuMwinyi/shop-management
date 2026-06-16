@@ -6,7 +6,7 @@ export default function Loading() {
   return (
     <>
       <SkeletonPageHeader />
-      <SkeletonStatCards count={4} />
+      <SkeletonStatCards count={4} gridClassName="grid grid-cols-2 gap-5 sm:grid-cols-2 xl:grid-cols-4" />
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <NeuCard className="lg:col-span-2">

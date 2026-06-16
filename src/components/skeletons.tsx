@@ -13,9 +13,15 @@ export function SkeletonPageHeader({ withAction = false }: { withAction?: boolea
   );
 }
 
-export function SkeletonStatCards({ count }: { count: number }) {
+export function SkeletonStatCards({
+  count,
+  gridClassName = "grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4",
+}: {
+  count: number;
+  gridClassName?: string;
+}) {
   return (
-    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4">
+    <div className={gridClassName}>
       {Array.from({ length: count }, (_, i) => (
         <NeuCard key={i} className="p-5">
           <Skeleton className="h-3 w-20" />
